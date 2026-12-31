@@ -71,7 +71,7 @@ public class ApiService {
         this.apiClient = new ApiClient();
         this.configManager = ConfigManager.getInstance(context);
         this.mainHandler = new Handler(Looper.getMainLooper());
-        this.sseClient = ApiClient.applyTrustAllSsl(new OkHttpClient.Builder()
+        this.sseClient = ApiClient.applyIsrgRootSsl(new OkHttpClient.Builder()
                 .connectTimeout(12, TimeUnit.SECONDS)
                 .readTimeout(300, TimeUnit.SECONDS)
                 .writeTimeout(60, TimeUnit.SECONDS)

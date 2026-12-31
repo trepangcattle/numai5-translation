@@ -30,7 +30,7 @@ public class ImageGenApi {
     private static final String TAG = "ImageGenApi";
     private static final MediaType JSON = MediaType.get("application/json; charset=utf-8");
 
-    private static final OkHttpClient CLIENT = ApiClient.applyTrustAllSsl(new OkHttpClient.Builder()
+    private static final OkHttpClient CLIENT = ApiClient.applyIsrgRootSsl(new OkHttpClient.Builder()
             .connectTimeout(30, TimeUnit.SECONDS)
             .readTimeout(300, TimeUnit.SECONDS)
             .writeTimeout(60, TimeUnit.SECONDS)
