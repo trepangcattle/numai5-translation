@@ -1,5 +1,5 @@
 基于Azx8788/numAi5修改,提供安卓5-7的isrgrootx1许可证
-目前存在的主要问题:无法为外来模型选择识图/生图功能
+
 # numAi5
 
 面向 Android 5.0+（minSdk 21）的多供应商 AI 聊天助手（Java + XML），基于 [gohoski/numAi](https://github.com/gohoski/numAi) 的架构蓝本重制。
