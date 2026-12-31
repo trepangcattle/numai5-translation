@@ -1,0 +1,168 @@
+<resources>
+    <string name="app_name">numAi5</string>
+    <string name="settings">设置</string>
+    <string name="new_chat">新对话</string>
+    <string name="history">历史</string>
+    <string name="send">发送</string>
+    <string name="attach_image">图片</string>
+    <string name="thinking_level">思考等级</string>
+    <string name="model_selector">模型</string>
+    <string name="set_as_default">设为默认</string>
+    <string name="default_model">默认模型</string>
+    <string name="system_prompt">系统提示词</string>
+    <string name="system_prompt_hint">你是一个有用的助手</string>
+    <string name="newapi_dialect">中转站带思考兼容层（NewAPI）</string>
+    <string name="save">保存</string>
+    <string name="saved">已保存</string>
+    <string name="hint_input">输入消息...</string>
+    <string name="thinking_process">思考过程</string>
+    <string name="default_label">默认</string>
+    <string name="temp_label">临时</string>
+    <string name="select_model_first">请先选择模型</string>
+    <string name="retry_hint">⚠ 生成失败 · 点此重试</string>
+    <string name="retry_running">正在重试…</string>
+    <string name="retry_need_model">请先选择模型再重试</string>
+    <string name="provider_missing_for_model">未找到该模型所属的供应商，请到设置中检查</string>
+    <string name="provider_not_ready_format">供应商「%1$s」未配置中转地址或 Key，请到设置中配置</string>
+    <string name="generating">生成中…</string>
+    <string name="interrupted">生成中断</string>
+    <string name="truncated">因长度截断</string>
+    <string name="imagegen_model_not_chat">这是绘图模型，不能用于对话。请选择文本模型，或到「AI 绘图」页使用它生成图片</string>
+    <string name="no_vision">当前模型不支持视觉</string>
+    <string name="about">关于</string>
+    <string name="about_last_crash">上次异常日志（可长按复制后反馈）：</string>
+    <string name="clear_crash_log">清除日志</string>
+    <string name="crash_recorded">程序异常，日志已记录（关于 → 查看）</string>
+    <string name="cancel">取消</string>
+    <string name="ok">确定</string>
+    <string name="delete">删除</string>
+    <string name="model_not_selected">未选择模型</string>
+    <string name="set_default_success">已设为默认模型</string>
+    <string name="about_version_format">版本 %1$s</string>
+    <string name="from_gallery">从相册选择</string>
+    <string name="from_camera">拍照</string>
+    <string name="images_attached_format">已附加 %1$d 张图片</string>
+    <string name="camera_permission_denied">未授予相机权限</string>
+    <string name="ctx_trimmed">对话较长，已截断较早的历史上下文</string>
+    <string name="content_filtered">回复被内容过滤器截断</string>
+    <string name="remove_images_format">🖼×%1$d · 清除</string>
+    <string name="thinking_default_label">🧠 Default</string>
+
+    <!-- 多供应商 -->
+    <!-- 调整界面（全局缩放 / 边距） -->
+    <string name="tune_title">调整界面</string>
+    <string name="tune_intro">首次使用，非常建议调整下界面哦~\n调整下面的选项，然后查看预览\n直到对布局满意为止</string>
+    <string name="tune_reset">恢复默认</string>
+    <string name="tune_scale_label">界面大小</string>
+    <string name="tune_scale_hint">有效范围：0.25 倍 - 5.00 倍，建议少量多次调节</string>
+    <string name="tune_margin_label">界面边距</string>
+    <string name="tune_margin_h">横向</string>
+    <string name="tune_margin_v">纵向</string>
+    <string name="tune_margin_hint">第一个输入框为横向边距，第二个输入框为纵向边距，单位百分比。\n出于保护，数值超过 30 不会保存。</string>
+    <string name="tune_preview">查看预览</string>
+    <string name="tune_confirm">确认设置</string>
+    <string name="tune_footer_hint">调整页自身不缩放，即使数值调得太大或太小，也可以回到这里恢复默认。</string>
+    <string name="tune_scale_clamped">界面大小需在 0.25 - 5.00 之间，已自动调整</string>
+    <string name="tune_margin_clamped">边距超过 30%，该项未保存</string>
+    <string name="tune_saved">设置已保存</string>
+    <string name="tune_extreme_warning">已保存，但该倍率下界面可能难以操作；下次启动会自动回到调整页，方便你改回</string>
+    <string name="ui_tune_entry">调整界面（缩放 / 边距）</string>
+    <string name="ui_tune_section">界面适配</string>
+    <string name="ui_tune_hint">布局显示异常、文字太大/太小、边缘被遮挡时，到这里整体缩放或留出边距。安卓 5 各机型布局差异较大，建议先调这里。</string>
+    <string name="provider_list">供应商</string>
+    <string name="provider_badge_modelscope">[生图异步]</string>
+    <string name="modelscope_token_hint">魔搭访问令牌（ms- 开头，账号设置 → 访问令牌）</string>
+    <string name="provider_hint">每个供应商独立配置中转地址与 Key，每个站点的模型互不影响；个数不限。</string>
+    <string name="add_provider">+ 添加供应商</string>
+    <string name="edit_provider">编辑供应商</string>
+    <string name="provider_name">名称（如 DeepSeek 官转）</string>
+    <string name="base_url_hint">中转站地址（https://…/v1）</string>
+    <string name="api_key">API Key</string>
+    <string name="paste">粘贴</string>
+    <string name="show_key">显示</string>
+    <string name="hide_key">隐藏</string>
+    <string name="clipboard_empty">剪贴板为空</string>
+    <string name="provider_not_configured">未配置地址或 Key（点击编辑）</string>
+    <string name="provider_no_key">未填写 Key</string>
+    <string name="provider_models_format">模型 %1$d</string>
+    <string name="fetch_provider_models">拉取模型</string>
+    <string name="fetching_models">正在拉取模型…</string>
+    <string name="models_added_format">已添加 %1$d 个模型</string>
+    <string name="models_empty">该供应商没有返回任何模型</string>
+    <string name="pick_models_title">%1$s：勾选要添加的模型（共 %2$d 个）</string>
+    <string name="search_model_hint">搜索模型名或供应商</string>
+    <string name="search_no_result">没有匹配的模型</string>
+    <string name="picker_count_format">已勾选 %1$d / 共 %2$d 个</string>
+    <string name="picker_count_filtered_format">已勾选 %1$d / 筛选出 %2$d 个（共 %3$d 个）</string>
+    <string name="fetch_failed_format">拉取失败：%1$s</string>
+    <string name="delete_provider_confirm">确定删除供应商「%1$s」？其模型列表也会一并移除。</string>
+    <string name="no_models_hint">暂无模型，请先在设置中添加供应商并拉取模型</string>
+
+    <!-- 按钮排序 -->
+    <string name="tool_drag_hint">按钮已拎起。松手到屏幕底部（发送键、输入框那一带）即恢复原位；松手到其它位置就停在那里</string>
+
+    <!-- AI 绘图（生图） -->
+    <string name="ai_image_gen">AI 绘图</string>
+    <string name="imagegen_model">绘图模型</string>
+    <string name="imagegen_size">图片尺寸</string>
+    <string name="imagegen_size_default">1024x1024</string>
+    <string name="imagegen_prompt">画面描述</string>
+    <string name="imagegen_prompt_hint">例如：一只戴贝雷帽的可爱小海獭，柔和自然光，高清摄影</string>
+    <string name="imagegen_background_hint">生图在后台执行，可以继续聊天或切走应用，完成后会通知你。</string>
+    <string name="imagegen_start">开始生成</string>
+    <string name="imagegen_started">已提交，正在后台生成…</string>
+    <string name="imagegen_done">图片生成完成</string>
+    <string name="imagegen_failed_format">生图失败：%1$s</string>
+    <string name="imagegen_no_model">还没有标记为绘图模型的模型，请到「设置 → 绘图模型标记」里勾选</string>
+    <string name="imagegen_busy">已有生图任务在执行，请等待完成</string>
+    <string name="imagegen_prompt_empty">请填写画面描述</string>
+    <string name="imagegen_provider_invalid">所选模型的供应商未配置地址或 Key</string>
+    <string name="imagegen_notification_title">AI 绘图</string>
+    <string name="imagegen_notification_running">正在生成图片…</string>
+    <string name="imagegen_notification_done">图片生成完成，点击查看</string>
+    <string name="imagegen_notification_failed">图片生成失败</string>
+    <string name="imagegen_channel_name">AI 绘图任务</string>
+    <string name="imagegen_busy_short">生成中…</string>
+    <string name="imagegen_result">本次结果（点击看大图）</string>
+    <string name="imagegen_history">历史记录</string>
+    <string name="imagegen_history_empty">还没有生成记录，试试上面的开始生成吧</string>
+    <string name="preview_save">保存到相册</string>
+    <string name="preview_saved">已保存到相册</string>
+    <string name="preview_close">关闭</string>
+    <string name="back">返回</string>
+
+    <!-- 绘图模型标记 -->
+    <string name="imagegen_tag_section">绘图模型标记</string>
+    <string name="imagegen_tag_hint">中转站的模型名不一定规范，自动识别只作默认值。若「AI 绘图」里找不到某个绘图模型（或混进了文本模型），到这里手动勾选即可，勾选结果优先于自动识别。</string>
+    <string name="imagegen_tag_button">绘图模型标记</string>
+    <string name="model_tag_title">模型能力标签</string>
+    <string name="model_tag_section">模型能力标签</string>
+    <string name="model_tag_hint">给每个模型手动标注能力：🧠思考（发送思考等级）/ 📷识图（可发图片）/ 🎨绘图（用于 AI 绘图）。中转站模型名不一定规范，自动识别只作默认值，这里的手动勾选永远优先。</string>
+    <string name="imagegen_tag_saved">已保存，共标记 %1$d 个绘图模型</string>
+    <string name="model_tag_saved">已保存模型能力标签</string>
+
+    <!-- 备份与恢复 -->
+    <string name="backup_section">备份与恢复</string>
+    <string name="backup_hint">导出全部聊天记录与供应商信息（含地址与 Key）为单个 JSON 文件，换机或重装后导入即可恢复。</string>
+    <string name="export_backup">导出备份</string>
+    <string name="import_backup">导入备份</string>
+    <string name="backup_no_picker">当前设备没有可用的文件选择器</string>
+    <string name="backup_exporting">正在导出…</string>
+    <string name="backup_export_done">备份已导出</string>
+    <string name="backup_export_failed">导出失败：%1$s</string>
+    <string name="backup_import_failed">读取失败：%1$s</string>
+    <string name="backup_import_confirm">将用备份文件覆盖当前的全部配置与聊天记录：\n\n%1$s\n\n此操作不可撤销，确定继续？</string>
+    <string name="backup_import_do">覆盖导入</string>
+    <string name="backup_import_done">已恢复 %1$d 个会话</string>
+
+    <string-array name="imagegen_sizes">
+        <item>1024x1024</item>
+        <item>1024x1792</item>
+        <item>1792x1024</item>
+        <item>1536x1024</item>
+        <item>1024x1536</item>
+        <item>512x512</item>
+        <item>256x256</item>
+        <item>auto</item>
+    </string-array>
+</resources>
