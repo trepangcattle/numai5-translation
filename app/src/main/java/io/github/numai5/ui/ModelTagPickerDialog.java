@@ -6,6 +6,8 @@ import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowManager;
 import android.widget.BaseAdapter;
 import android.widget.CheckBox;
 import android.widget.EditText;
@@ -13,9 +15,10 @@ import android.widget.ListView;
 import android.widget.TextView;
 import androidx.appcompat.app.AlertDialog;
 import java.util.ArrayList;
-import java.util.Collection;
+import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import io.github.numai5.R;
 import io.github.numai5.provider.ModelCatalog;
 import io.github.numai5.provider.ModelDef;
@@ -34,9 +37,22 @@ public class ModelTagPickerDialog {
         void onSave();
     }
 
+    private static class TagDraft {
+        boolean thinking;
+        boolean vision;
+        boolean imageGen;
+
+        TagDraft(ModelDef model) {
+            this.thinking = model.isThinking();
+            this.vision = model.isVision();
+            this.imageGen = model.isImageGen();
+        }
+    }
+
     private final Context context;
     private final List<ModelDef> all;
     private final List<ModelDef> visible = new ArrayList<>();
+    private final Map<ModelDef, TagDraft> drafts = new IdentityHashMap<>();
     private final OnSaveListener listener;
     private final int totalCount;
 
@@ -45,9 +61,16 @@ public class ModelTagPickerDialog {
 
     private ModelTagPickerDialog(Context context, List<ModelDef> models, OnSaveListener listener) {
         this.context = context;
-        this.all = new ArrayList<>(models);
+        this.all = new ArrayList<>();
+        if (models != null) {
+            for (ModelDef m : models) {
+                if (m == null) continue;
+                this.all.add(m);
+                this.drafts.put(m, new TagDraft(m));
+            }
+        }
         this.listener = listener;
-        this.totalCount = models.size();
+        this.totalCount = this.all.size();
         visible.addAll(all);
     }
 
@@ -75,15 +98,31 @@ public class ModelTagPickerDialog {
             }
         });
 
-        new AlertDialog.Builder(context)
+        AlertDialog dialog = new AlertDialog.Builder(context)
                 .setTitle(R.string.model_tag_title)
                 .setView(content)
                 .setPositiveButton(R.string.save, (d, w) -> {
-                    // 标注已实时写进 ModelDef，这里只是收尾保存
+                    // 仅点击保存时将草稿写回 ModelDef；取消/返回/点外部自动丢弃草稿
+                    commitDrafts();
                     if (listener != null) listener.onSave();
                 })
                 .setNegativeButton(R.string.cancel, null)
-                .show();
+                .create();
+        dialog.show();
+        Window window = dialog.getWindow();
+        if (window != null) {
+            window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
+        }
+    }
+
+    private void commitDrafts() {
+        for (ModelDef m : all) {
+            TagDraft draft = drafts.get(m);
+            if (draft == null) continue;
+            m.setThinkingTag(draft.thinking);
+            m.setVisionTag(draft.vision);
+            m.setImageGenTag(draft.imageGen);
+        }
     }
 
     private void applyFilter(String query) {
@@ -152,14 +191,26 @@ public class ModelTagPickerDialog {
             }
             meta.setText(sb.toString());
 
-            // 初始状态：自动推断打底，手动覆盖生效
-            cbThinking.setChecked(model.isThinking());
-            cbVision.setChecked(model.isVision());
-            cbImageGen.setChecked(model.isImageGen());
+            final TagDraft draft = drafts.get(model);
 
-            cbThinking.setOnCheckedChangeListener((b, checked) -> model.setThinkingTag(checked));
-            cbVision.setOnCheckedChangeListener((b, checked) -> model.setVisionTag(checked));
-            cbImageGen.setOnCheckedChangeListener((b, checked) -> model.setImageGenTag(checked));
+            // 复用 convertView 时必须先清空旧监听，再设勾选态，避免误改上一个模型草稿
+            cbThinking.setOnCheckedChangeListener(null);
+            cbVision.setOnCheckedChangeListener(null);
+            cbImageGen.setOnCheckedChangeListener(null);
+
+            cbThinking.setChecked(draft != null ? draft.thinking : model.isThinking());
+            cbVision.setChecked(draft != null ? draft.vision : model.isVision());
+            cbImageGen.setChecked(draft != null ? draft.imageGen : model.isImageGen());
+
+            cbThinking.setOnCheckedChangeListener((b, checked) -> {
+                if (draft != null) draft.thinking = checked;
+            });
+            cbVision.setOnCheckedChangeListener((b, checked) -> {
+                if (draft != null) draft.vision = checked;
+            });
+            cbImageGen.setOnCheckedChangeListener((b, checked) -> {
+                if (draft != null) draft.imageGen = checked;
+            });
             return view;
         }
     }

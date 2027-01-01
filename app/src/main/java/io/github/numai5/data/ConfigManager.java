@@ -249,18 +249,25 @@ public class ConfigManager {
     /**
      * 用「挑选结果」替换该供应商的模型列表。
      * 不少中转站有数百个模型，拉取后由用户勾选真正要用的几个，未勾选的会被移除。
-     * 已存在模型的手动绘图标记（imageGenOverride）会被保留，避免挑选后需要重打标记。
+     * 已存在模型的手动能力标记（绘图/识图/思考）会被保留，避免重新挑选后丢失标注。
      */
     public void applySelectedModels(String providerId, List<ModelDef> selected) {
         Provider provider = findProvider(providerId);
         if (provider == null) return;
 
-        // 先记下旧的手动标记
-        Map<String, Integer> overrides = new HashMap<>();
+        // 先记下旧的手动能力标记（imageGen / vision / thinking）
+        Map<String, int[]> overrides = new HashMap<>();
         if (provider.models != null) {
             for (ModelDef old : provider.models) {
-                if (old != null && old.id != null && old.imageGenOverride != ModelDef.IMAGE_GEN_AUTO) {
-                    overrides.put(old.id, old.imageGenOverride);
+                if (old != null && old.id != null
+                        && (old.imageGenOverride != ModelDef.IMAGE_GEN_AUTO
+                        || old.visionOverride != ModelDef.IMAGE_GEN_AUTO
+                        || old.thinkingOverride != ModelDef.IMAGE_GEN_AUTO)) {
+                    overrides.put(old.id, new int[]{
+                            old.imageGenOverride,
+                            old.visionOverride,
+                            old.thinkingOverride
+                    });
                 }
             }
         }
@@ -269,8 +276,12 @@ public class ConfigManager {
         if (selected != null) {
             for (ModelDef m : selected) {
                 if (m == null) continue;
-                Integer override = overrides.get(m.id);
-                if (override != null) m.imageGenOverride = override;
+                int[] saved = overrides.get(m.id);
+                if (saved != null) {
+                    if (saved[0] != ModelDef.IMAGE_GEN_AUTO) m.imageGenOverride = saved[0];
+                    if (saved[1] != ModelDef.IMAGE_GEN_AUTO) m.visionOverride = saved[1];
+                    if (saved[2] != ModelDef.IMAGE_GEN_AUTO) m.thinkingOverride = saved[2];
+                }
                 merged.add(m);
             }
         }

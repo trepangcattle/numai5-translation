@@ -25,24 +25,27 @@
         android:textColor="@color/text_meta"
         android:textSize="11sp" />
 
-    <!-- 模型多，列表固定高度并自带滚动（AlertDialog 内父容器高度不确定，weight 不可靠） -->
+    <!-- 使用 wrap_content 自适应弹窗剩余高度，小屏或软键盘弹出时内部滚动且不裁切底部按钮 -->
     <FrameLayout
+        android:id="@+id/pickerListContainer"
         android:layout_width="match_parent"
-        android:layout_height="340dp"
+        android:layout_height="wrap_content"
         android:layout_marginTop="4dp">
 
         <ListView
             android:id="@+id/pickerList"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
+            android:layout_height="wrap_content"
             android:divider="@null"
             android:scrollbars="vertical" />
 
         <TextView
             android:id="@+id/pickerEmpty"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="96dp"
             android:gravity="center"
+            android:padding="16dp"
             android:text="@string/search_no_result"
             android:textColor="@color/text_meta"
             android:textSize="13sp" />

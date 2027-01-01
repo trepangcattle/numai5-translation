@@ -1,5 +1,6 @@
 package io.github.numai5.ui;
 
+import android.app.Dialog;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -8,6 +9,8 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+import com.google.android.material.bottomsheet.BottomSheetBehavior;
+import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 import java.util.ArrayList;
 import java.util.List;
@@ -41,17 +44,27 @@ public class ModelSelectorSheet extends BottomSheetDialogFragment {
         list.setLayoutManager(new LinearLayoutManager(getContext()));
 
         String defaultModelId = ConfigManager.getInstance(getContext()).getConfig().defaultModelId;
+        ModelDef defaultModel = (defaultModelId != null && defaultModelId.length() > 0)
+                ? ModelCatalog.getInstance().getModel(defaultModelId) : null;
+        String defaultUid = defaultModel != null ? defaultModel.uid() : defaultModelId;
 
-        // 按供应商分组（每个供应商一个分组标题）
+        // 按供应商分组（与 ModelCatalog 一致：已配置供应商与默认模型优先，未配置预设排后）
         // 只列对话模型：绘图模型（🎨）在「AI 绘图」页里单独选，避免在这里误选后对话失败
         items.clear();
-        List<Provider> providers = ModelCatalog.getInstance().getProviders();
+        List<Provider> providers = ModelCatalog.getInstance().getProvidersSorted();
         for (Provider p : providers) {
             List<ModelDef> models = ModelCatalog.getInstance().getModelsByProvider(p.id);
+            ModelDef first = null;
             List<ModelDef> chatModels = new ArrayList<>();
             for (ModelDef m : models) {
-                if (!m.isImageGen()) chatModels.add(m);
+                if (m == null || m.isImageGen()) continue;
+                if (defaultModel != null && first == null && defaultModel.uid().equals(m.uid())) {
+                    first = m;
+                } else {
+                    chatModels.add(m);
+                }
             }
+            if (first != null) chatModels.add(0, first);
             if (chatModels.isEmpty()) continue;
             items.add(p.displayName());
             items.addAll(chatModels);
@@ -60,8 +73,25 @@ public class ModelSelectorSheet extends BottomSheetDialogFragment {
             items.add(getString(R.string.no_models_hint));
         }
 
-        list.setAdapter(new ModelAdapter(items, defaultModelId));
+        list.setAdapter(new ModelAdapter(items, defaultUid));
         return view;
+    }
+
+    @Override
+    public void onStart() {
+        super.onStart();
+        Dialog dialog = getDialog();
+        if (!(dialog instanceof BottomSheetDialog)) return;
+        View sheet = ((BottomSheetDialog) dialog)
+                .findViewById(com.google.android.material.R.id.design_bottom_sheet);
+        if (sheet == null) return;
+        int screenHeight = getResources().getDisplayMetrics().heightPixels;
+        int maxHeight = (int) (screenHeight * 0.75f);
+        BottomSheetBehavior<View> behavior = BottomSheetBehavior.from(sheet);
+        behavior.setMaxHeight(maxHeight);
+        behavior.setSkipCollapsed(true);
+        behavior.setState(BottomSheetBehavior.STATE_EXPANDED);
+        sheet.requestLayout();
     }
 
     class ModelAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {

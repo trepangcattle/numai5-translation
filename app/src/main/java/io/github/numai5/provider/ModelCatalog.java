@@ -3,6 +3,7 @@ package io.github.numai5.provider;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 /**
@@ -37,11 +38,66 @@ public class ModelCatalog {
         return io.github.numai5.data.ConfigManager.getInstance().findProviderOfModel(uid);
     }
 
-    /** 跨全部供应商的所有模型（标识请用 ModelDef#uid，不要只按模型名） */
+    /**
+     * 按展示优先级返回供应商列表（不修改原配置顺序）：
+     * 1. 已配置供应商（地址与 Key 均已填好），其中当前默认模型所属供应商最优先；
+     * 2. 其他非预设供应商（或含当前默认模型的供应商）；
+     * 3. 未配置的内置预设供应商（p1~p4）排在最后。
+     */
+    public List<Provider> getProvidersSorted() {
+        List<Provider> raw = getProviders();
+        List<Provider> sorted = new ArrayList<>();
+        if (raw == null) return sorted;
+        for (Provider p : raw) {
+            if (p != null) sorted.add(p);
+        }
+        String defaultUid = io.github.numai5.data.ConfigManager.getInstance().getConfig().defaultModelId;
+        final Provider defaultOwner = (defaultUid != null && defaultUid.length() > 0)
+                ? findProviderOfModel(defaultUid) : null;
+        Collections.sort(sorted, (a, b) -> Integer.compare(
+                providerPriority(a, defaultOwner),
+                providerPriority(b, defaultOwner)));
+        return sorted;
+    }
+
+    private static int providerPriority(Provider p, Provider defaultOwner) {
+        boolean configured = p.isValidForFetch();
+        boolean isDefaultOwner = defaultOwner != null && p.id != null && p.id.equals(defaultOwner.id);
+        if (configured) {
+            return isDefaultOwner ? 0 : 1;
+        }
+        if (isDefaultOwner) {
+            return 2;
+        }
+        return isPresetProvider(p) ? 4 : 3;
+    }
+
+    private static boolean isPresetProvider(Provider p) {
+        if (p == null || p.id == null) return false;
+        return "p1".equals(p.id) || "p2".equals(p.id)
+                || "p3".equals(p.id) || "p4".equals(p.id);
+    }
+
+    /** 跨全部供应商的所有模型（已配置供应商与默认模型优先，未配置预设排后） */
     public List<ModelDef> getAllModels() {
         List<ModelDef> all = new ArrayList<>();
-        for (Provider p : getProviders()) {
-            if (p.models != null) all.addAll(p.models);
+        String defaultUid = io.github.numai5.data.ConfigManager.getInstance().getConfig().defaultModelId;
+        ModelDef defaultModel = (defaultUid != null && defaultUid.length() > 0)
+                ? getModel(defaultUid) : null;
+        for (Provider p : getProvidersSorted()) {
+            if (p.models == null) continue;
+            ModelDef first = null;
+            List<ModelDef> rest = new ArrayList<>();
+            for (ModelDef m : p.models) {
+                if (m == null) continue;
+                if (defaultModel != null && first == null && defaultModel.uid().equals(m.uid())) {
+                    first = m;
+                } else {
+                    rest.add(m);
+                }
+            }
+            if (first != null) all.add(first);
+            all.addAll(rest);
         }
         return all;
     }
